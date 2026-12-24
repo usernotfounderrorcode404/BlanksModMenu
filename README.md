@@ -12,9 +12,9 @@ geode build
 
 ## Release
 
-1. Push a commit to GitHub. The workflow in `.github/workflows/multi-platform.yml` builds the mod for all platforms.
+1. Push a commit to GitHub. The workflow in `.github/workflows/multi-platform.yml` builds the mod for Windows.
 2. Open the latest run in the **Actions** tab and download the **Build Output** artifact.
-3. Create a new GitHub release with a version tag like `v2.2.0`.
+3. Create a new GitHub release with a version tag like `v2.2.1`.
 4. Upload `kingblank.blanksmodmenu.geode` to that release as an asset.
 5. Submit the release download link on the Geode index:
    - CLI: `geode index login`, then `geode index mods create`

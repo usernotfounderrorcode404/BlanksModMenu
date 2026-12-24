@@ -103,7 +103,6 @@ private:
     void build();
     void rebuild(float dt);
     void blink(float dt);
-    void onNoop(CCObject* sender);
     void onClose(CCObject* sender);
     void onTab(CCObject* sender);
     void onToggle(CCObject* sender);

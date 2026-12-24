@@ -90,6 +90,9 @@ class $modify(BlanksPlayLayer, PlayLayer) {
         bool fpsLabelAdded = false;
         bool practiceApplied = false;
         bool glitterDisabled = false;
+        bool groundHidden = false;
+        bool hideAttemptsApplied = false;
+        bool debugDrawByMod = false;
     };
 
     bool init(GJGameLevel* level, bool dontCreateObjects) {
@@ -174,8 +177,7 @@ class $modify(BlanksPlayLayer, PlayLayer) {
         bool hidePlayer = featOn("hide_player");
         if (m_player1) m_player1->setVisible(!hidePlayer);
         if (m_player2) {
-            bool hideP2 = featOn("hide_p2");
-            m_player2->setVisible(!hideP2 && (m_gameState.m_isDualMode ? !hidePlayer : true));
+            m_player2->setVisible(!featOn("hide_p2"));
         }
 
         // Hide trails.
@@ -206,8 +208,13 @@ class $modify(BlanksPlayLayer, PlayLayer) {
         if (m_attemptLabel) m_attemptLabel->setVisible(!hideHud);
         if (m_percentageLabel) m_percentageLabel->setVisible(!hideHud);
 
-        // Hide ground and background.
-        this->toggleGroundVisibility(!featOn("hide_ground"));
+        // Hide ground and background. Only touch the ground when our value changes,
+        // so other mods can still control it when this feature is off.
+        bool wantGroundHidden = featOn("hide_ground");
+        if (wantGroundHidden != m_fields->groundHidden) {
+            this->toggleGroundVisibility(!wantGroundHidden);
+            m_fields->groundHidden = wantGroundHidden;
+        }
         if (m_background) m_background->setVisible(!featOn("no_background"));
 
         // No Glitter.
@@ -218,16 +225,28 @@ class $modify(BlanksPlayLayer, PlayLayer) {
         }
 
         // Hide Attempts.
-        this->toggleHideAttempts(featOn("hide_attempts"));
+        bool wantHideAttempts = featOn("hide_attempts");
+        if (wantHideAttempts != m_fields->hideAttemptsApplied) {
+            this->toggleHideAttempts(wantHideAttempts);
+            m_fields->hideAttemptsApplied = wantHideAttempts;
+        }
 
         // Hitboxes on Death timer.
         if (m_fields->deathHitboxTimer > 0.f) {
             m_fields->deathHitboxTimer -= dt;
         }
 
-        // Debug draw (hitboxes and hitbox trail).
-        m_isDebugDrawEnabled = featOn("hitboxes") || featOn("hitbox_trail")
+        // Debug draw (hitboxes and hitbox trail). Only turn it on when a feature
+        // needs it, and only turn it off again if we were the ones who turned it on.
+        bool wantDebugDraw = featOn("hitboxes") || featOn("hitbox_trail")
             || m_fields->deathHitboxTimer > 0.f;
+        if (wantDebugDraw && !m_isDebugDrawEnabled) {
+            m_isDebugDrawEnabled = true;
+            m_fields->debugDrawByMod = true;
+        } else if (!wantDebugDraw && m_fields->debugDrawByMod) {
+            m_isDebugDrawEnabled = false;
+            m_fields->debugDrawByMod = false;
+        }
 
         // Show Trajectory: approximate dotted path ahead of the player.
         bool showTraj = featOn("show_trajectory") && m_player1 && !m_player1->m_isDead;

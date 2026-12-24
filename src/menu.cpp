@@ -24,17 +24,13 @@ void BlanksMenuLayer::build() {
     auto winSize = CCDirector::sharedDirector()->getWinSize();
     CCPoint c = { winSize.width / 2.f, winSize.height / 2.f };
 
-    // Dark full screen overlay. It also stops clicks from reaching the game.
-    auto blocker = CCMenu::create();
-    blocker->setPosition({0, 0});
+    // Dark full screen overlay (visual only, so it never blocks the buttons).
     auto overlay = CCScale9Sprite::create("GJ_square01.png");
     overlay->setContentSize(winSize);
+    overlay->setPosition(c);
     overlay->setColor({0, 0, 0});
     overlay->setOpacity(165);
-    auto blockItem = CCMenuItemSpriteExtra::create(overlay, this, menu_selector(BlanksMenuLayer::onNoop));
-    blockItem->setPosition(c);
-    blocker->addChild(blockItem);
-    this->addChild(blocker, 0);
+    this->addChild(overlay, 0);
 
     const float W = 452.f, H = 312.f;
     const float top = c.y + H / 2.f;
@@ -267,18 +263,13 @@ void BlanksMenuLayer::rebuild(float) {
     if (auto sc = this->getChildByID("blanks-scroll"_spr)) {
         m_scrollOffset = static_cast<ScrollLayer*>(sc)->getScrollFromTop();
     }
-    this->removeAllChildrenWithCleanup(true);
     m_cursor = nullptr;
+    this->removeAllChildrenWithCleanup(true);
     this->build();
 }
 
 void BlanksMenuLayer::blink(float) {
     if (m_cursor) m_cursor->setVisible(!m_cursor->isVisible());
-}
-
-void BlanksMenuLayer::onNoop(CCObject*) {
-    // Click outside the panel closes the menu.
-    this->removeFromParentAndCleanup(true);
 }
 
 void BlanksMenuLayer::onClose(CCObject*) {
