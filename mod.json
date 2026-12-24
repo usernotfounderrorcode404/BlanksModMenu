@@ -1,0 +1,15 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "win": "2.2091"
+    },
+    "id": "kingblank.blanksmodmenu",
+    "version": "v2.2.0",
+    "name": "Blanks Mod Menu",
+    "developer": "KingBlank",
+    "description": "A hacker-style cheat menu. Press F1 to open it. Three tabs with scrolling: Gameplay, Player and Visuals. 27 features, including Noclip, Auto Retry, Freeze Level, Speed Hack, TPS Switcher, Freeze Attempts, Practice Mode, Instant Complete, Startpos Switcher, Restart Level, Full Reset, Pause Level, Level Info, Hide Player, Hide Player 2, RGB Player, Hide Trails, Show FPS, Hitboxes, Hitbox Trail, Hitboxes on Death, Show Trajectory, Hide HUD, Hide Ground, No Background, No Glitter and Hide Attempts.",
+    "dependencies": {
+        "geode.node-ids": ">=v1.0.0"
+    },
+    "tags": ["cheat", "gameplay", "interface", "offline"]
+}
